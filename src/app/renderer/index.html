@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PC Remote</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>PC Remote</h1>
+    <nav role="tablist">
+      <button type="button" data-tab="home" class="active">Home</button>
+      <button type="button" data-tab="connect">Connect</button>
+      <button type="button" data-tab="activity">Activity</button>
+      <button type="button" data-tab="settings">Settings</button>
+    </nav>
+  </header>
+
+  <p id="message" class="message" role="status" hidden></p>
+
+  <main>
+    <section id="home">
+      <div id="firstRun" class="notice" hidden>
+        <strong>Protect your WhatsApp.</strong> Whoever controls it controls this PC.
+        Turn on two-step verification: WhatsApp → Settings → Account → Two-step verification.
+        <button type="button" id="firstRunDone">I have done this</button>
+      </div>
+
+      <div class="power">
+        <button type="button" id="toggle" class="switch" aria-pressed="false"><span></span></button>
+        <div>
+          <div id="stateTitle" class="state">Off</div>
+          <div id="stateDetail" class="muted"></div>
+        </div>
+      </div>
+      <p id="problem" class="problem" hidden></p>
+      <button type="button" id="waiting" class="warning" hidden></button>
+
+      <dl>
+        <dt>Web address</dt><dd id="address">–</dd>
+        <dt>Last request</dt><dd id="lastRequest">None yet</dd>
+        <dt>Address test</dt><dd id="checked">Not tested yet</dd>
+      </dl>
+
+      <h2>Jobs</h2>
+      <ul id="jobs" class="list"></ul>
+    </section>
+
+    <section id="connect" hidden>
+      <h2>Secret key</h2>
+      <p class="muted">Anyone who has this key can control your PC.</p>
+      <div class="row">
+        <code id="key"></code>
+        <button type="button" data-action="copyKey">Copy key</button>
+        <button type="button" data-action="newKey">New key</button>
+      </div>
+
+      <h2>Connect Instinct</h2>
+      <p class="muted">Paste the instructions into your Instinct chat. They include the address and key. Send them again after a new key.</p>
+      <div class="row">
+        <button type="button" class="primary" data-action="copyInstructions">Copy instructions for Instinct</button>
+        <button type="button" data-action="copyMcp">Copy MCP settings</button>
+      </div>
+
+      <h2>Setup checks</h2>
+      <ul id="checks" class="list"></ul>
+      <button type="button" id="recheck">Check again</button>
+    </section>
+
+    <section id="activity" hidden>
+      <div class="row">
+        <input type="search" id="search" placeholder="Search tool, command or path" aria-label="Search activity">
+        <button type="button" id="refreshActivity">Refresh</button>
+      </div>
+      <ul id="entries" class="list"></ul>
+    </section>
+
+    <section id="settings" hidden>
+      <label><input type="checkbox" data-setting="startAtSignIn"> Start when I sign in to Windows</label>
+      <label><input type="checkbox" data-setting="keepAwake"> Keep the PC awake while access is On</label>
+      <label><input type="checkbox" data-setting="chatConfirm"> Allow confirming deletions from WhatsApp</label>
+      <p class="muted">When on, Instinct passes your "yes" to the app. The app cannot tell whether you really said it.</p>
+      <label>Default shell
+        <select data-setting="defaultShell">
+          <option value="powershell">PowerShell</option>
+          <option value="cmd">CMD</option>
+        </select>
+      </label>
+      <label>Claude Code permissions
+        <select data-setting="claudeMode">
+          <option value="auto">Auto (blocks risky actions)</option>
+          <option value="bypassPermissions">Full bypass</option>
+        </select>
+      </label>
+      <p class="muted">Full bypass lets Claude run anything as administrator without asking.</p>
+    </section>
+  </main>
+
+  <script src="main.js" type="module"></script>
+</body>
+</html>

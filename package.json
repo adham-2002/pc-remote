@@ -1,0 +1,53 @@
+{
+  "name": "pc-remote",
+  "productName": "PC Remote",
+  "version": "0.1.2",
+  "description": "Lets Instinct work on this PC",
+  "private": true,
+  "type": "module",
+  "main": "src/app/main.js",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "spike": "node spike/server.mjs",
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0"
+  },
+  "author": "PC Remote",
+  "build": {
+    "appId": "local.pcremote",
+    "productName": "PC Remote",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis",
+      "requestedExecutionLevel": "requireAdministrator"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowToChangeInstallationDirectory": false,
+      "include": "build/installer.nsh",
+      "artifactName": "PC Remote Setup ${version}.${ext}"
+    },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "onlyLoadAppFromAsar": true,
+      "enableEmbeddedAsarIntegrityValidation": true
+    }
+  }
+}

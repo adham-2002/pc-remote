@@ -1,0 +1,73 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f5f6f8; --panel: #fff; --text: #1c2128; --muted: #636c76; --line: #d8dde3;
+  --accent: #1f6feb; --on: #1a7f37; --off: #8b949e; --warn: #9a6700; --bad: #cf222e;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1419; --panel: #171d24; --text: #e6edf3; --muted: #9198a1; --line: #2f3742;
+    --accent: #4493f8; --on: #3fb950; --off: #6e7681; --warn: #d29922; --bad: #f85149;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 "Segoe UI", sans-serif; }
+header { padding: 14px 24px 0; background: var(--panel); border-bottom: 1px solid var(--line); }
+h1 { margin: 0 0 8px; font-size: 18px; }
+h2 { margin: 24px 0 8px; font-size: 15px; }
+nav { display: flex; gap: 4px; }
+nav button { border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; }
+nav button.active { border-bottom-color: var(--accent); font-weight: 600; }
+main, .message { max-width: 860px; margin: 0 auto; }
+main { padding: 20px 24px 32px; }
+.message { margin-top: 12px; padding: 8px 12px; border: 1px solid var(--accent); border-radius: 6px; background: var(--panel); }
+
+button, input, select {
+  font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px;
+}
+button { cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.danger { color: var(--bad); border-color: var(--bad); }
+button.warning { margin-top: 12px; color: var(--warn); border-color: var(--warn); }
+
+.muted { color: var(--muted); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.row input { flex: 1; }
+code { padding: 6px 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+
+.power { display: flex; align-items: center; gap: 20px; padding: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.switch { width: 84px; height: 44px; padding: 4px; border: 0; border-radius: 22px; background: var(--off); }
+.switch span { display: block; width: 36px; height: 36px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.switch[aria-pressed="true"] span { transform: translateX(40px); }
+.switch[data-state="on"] { background: var(--on); }
+.switch[data-state="starting"], .switch[data-state="waiting"], .switch[data-state="stopping"] { background: var(--warn); }
+.switch[data-state="close_failed"] { background: var(--bad); }
+@media (prefers-reduced-motion: reduce) { .switch span { transition: none; } }
+.state { font-size: 22px; font-weight: 600; }
+.problem, .notice { padding: 10px 14px; border-radius: 8px; background: var(--panel); }
+.problem { border: 1px solid var(--bad); color: var(--bad); }
+.notice { border: 1px solid var(--warn); margin-bottom: 16px; }
+
+dl { display: grid; grid-template-columns: 130px 1fr; gap: 4px 12px; }
+dt { color: var(--muted); }
+dd { margin: 0; overflow-wrap: anywhere; user-select: text; }
+
+.list { list-style: none; margin: 8px 0; padding: 0; }
+.list li { display: flex; align-items: flex-start; gap: 10px; padding: 8px 12px; background: var(--panel); border: 1px solid var(--line); border-bottom-width: 0; }
+.list li:last-child { border-bottom-width: 1px; }
+.grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+summary { cursor: pointer; }
+summary span { margin-right: 10px; }
+pre { margin: 8px 0 0; padding: 10px; max-height: 220px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg); border-radius: 6px; font-size: 12px; user-select: text; }
+.tag { display: inline-block; min-width: 68px; text-align: center; border: 1px solid currentColor; border-radius: 10px; font-size: 12px; color: var(--muted); }
+.tag.done, .tag.ok { color: var(--on); }
+.tag.running, .tag.started { color: var(--accent); }
+.tag.failed, .tag.error, .tag.rejected { color: var(--bad); }
+
+#settings label { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+
+body.confirm { padding: 20px; }
+.list li.request { flex-direction: column; align-items: stretch; border-bottom-width: 1px; margin-bottom: 12px; }
